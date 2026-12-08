@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Wireless reach for SFM cable networks (verified against SFM 4.32.0).
+ * Wireless reach for SFM cable networks (verified against SFM 4.32.0 and 4.34.0).
  *
  * <ul>
  *   <li>{@code isAdjacentToCable}: SFM's single connection test, used both by the runtime capability

@@ -24,7 +24,7 @@ compile `--release 21`. Do not install another JDK.
 
 ## SFM coupling
 
-- Build pin: SFM `4.32.0` via Modrinth version id `lthZRkjn` (the bare version number resolves to a Forge
+- Build pin: SFM `4.34.0` via Modrinth version id `HWz24fIm` (the bare version number resolves to a Forge
   build). Runtime range in mods.toml is a lower bound only.
 - The mixin `CableNetworkMixin` targets `CableNetwork#isAdjacentToCable` and `CableNetwork#getCapability`.
   On every SFM upgrade, re-read those methods and `SFMBlockCapabilityDiscovery#discoverCapabilityFromNetwork`

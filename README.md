@@ -11,7 +11,7 @@ Super Factory Manager（SFM）的附属模组：**无线天线**让管理器不�
 
 ## 环境
 
-Minecraft 1.21.1 / NeoForge 21.1.x / SFM 4.32.0 及以上（编译固定在 4.32.0，即 ATM10 自带的版本）。
+Minecraft 1.21.1 / NeoForge 21.1.x / SFM 4.32.0 及以上（编译固定在 4.34.0，即 dt 上 ATM10 实例的版本；4.32→4.34 挂钩的类字节码一致）。
 
 ## 构建
 
