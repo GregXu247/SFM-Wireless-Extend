@@ -11,6 +11,7 @@ import dev.sfmwirelessextend.antenna.AntennaTier;
 import dev.sfmwirelessextend.antenna.WirelessAntennaBlock;
 import dev.sfmwirelessextend.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
@@ -53,6 +54,15 @@ public final class WirelessAntennaGameTests {
             helper.assertTrue(count(helper, NEAR_B) == 10, "b should hold all 10 items");
             helper.assertTrue(count(helper, NEAR_A) == 0, "a should be empty");
         });
+    }
+
+    /** Facing is cosmetic: a wall-mounted antenna joins the network like an upright one. */
+    @GameTest(template = FIELD, timeoutTicks = 200)
+    public static void sidewaysAntennaStillJoinsTheNetwork(GameTestHelper helper) {
+        setUp(helper, AntennaTier.BASIC, NEAR_A, NEAR_B);
+        helper.setBlock(ANTENNA, helper.getBlockState(ANTENNA).setValue(WirelessAntennaBlock.FACING, Direction.NORTH));
+        fill(helper, NEAR_A, 10);
+        helper.succeedWhen(() -> helper.assertTrue(count(helper, NEAR_B) == 10, "b should hold all 10 items"));
     }
 
     @GameTest(template = FIELD, timeoutTicks = 200)

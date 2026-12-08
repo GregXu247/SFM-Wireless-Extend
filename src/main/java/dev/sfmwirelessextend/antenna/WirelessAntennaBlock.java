@@ -5,6 +5,7 @@ import ca.teamdman.sfm.common.block_network.ICableBlock;
 import com.mojang.serialization.MapCodec;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -15,29 +16,42 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * A wireless antenna. Implementing {@link ICableBlock} makes SFM treat it as a cable, so it joins
  * the manager's cable network like any cable; the wireless reach itself is added by the mixin on
  * {@code CableNetwork} (see {@link WirelessReach}).
+ *
+ * <p>Shaped like a small mast on a framed base. {@link #FACING} is the direction the mast points:
+ * the base sits against the face the player clicked, like an end rod. Network membership does not
+ * depend on facing.
  */
 public final class WirelessAntennaBlock extends BaseEntityBlock implements ICableBlock {
     public static final MapCodec<WirelessAntennaBlock> CODEC = simpleCodec(WirelessAntennaBlock::new);
     public static final EnumProperty<AntennaTier> TIER = EnumProperty.create("tier", AntennaTier.class);
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
     public WirelessAntennaBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(TIER, AntennaTier.BASIC));
+        registerDefaultState(stateDefinition.any().setValue(TIER, AntennaTier.BASIC).setValue(FACING, Direction.UP));
     }
 
     @Override
@@ -47,7 +61,27 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(TIER);
+        builder.add(TIER, FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getClickedFace());
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return AntennaShapes.forFacing(state.getValue(FACING));
     }
 
     @Override

@@ -11,6 +11,8 @@ same session. Reply to the user in plain Chinese, conclusion first.
   only when `ftbchunks` is present), `mixin/` (SFM hooks), `registry/`, `gametest/`.
 - `src/main/resources/` — assets, data, mixin config; `src/main/templates/` — `neoforge.mods.toml` template.
 - `src/test/java/` — JUnit tests for pure logic.
+- `tools/art/` — Python scripts that draw the antenna textures/models and render previews (needs numpy +
+  pillow; `export_antenna.py` writes into `src/main/resources`). Edit the scripts, not the PNGs.
 
 ## Build & test
 

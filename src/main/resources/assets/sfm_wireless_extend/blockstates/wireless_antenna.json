@@ -1,7 +1,82 @@
 {
   "variants": {
-    "tier=basic": { "model": "sfm_wireless_extend:block/wireless_antenna_basic" },
-    "tier=advanced": { "model": "sfm_wireless_extend:block/wireless_antenna_advanced" },
-    "tier=dimensional": { "model": "sfm_wireless_extend:block/wireless_antenna_dimensional" }
+    "facing=up,tier=basic": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_basic"
+    },
+    "facing=down,tier=basic": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_basic",
+      "x": 180
+    },
+    "facing=north,tier=basic": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_basic",
+      "x": 90
+    },
+    "facing=south,tier=basic": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_basic",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,tier=basic": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_basic",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,tier=basic": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_basic",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,tier=advanced": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_advanced"
+    },
+    "facing=down,tier=advanced": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_advanced",
+      "x": 180
+    },
+    "facing=north,tier=advanced": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_advanced",
+      "x": 90
+    },
+    "facing=south,tier=advanced": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_advanced",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,tier=advanced": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_advanced",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,tier=advanced": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_advanced",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,tier=dimensional": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_dimensional"
+    },
+    "facing=down,tier=dimensional": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_dimensional",
+      "x": 180
+    },
+    "facing=north,tier=dimensional": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_dimensional",
+      "x": 90
+    },
+    "facing=south,tier=dimensional": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_dimensional",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,tier=dimensional": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_dimensional",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,tier=dimensional": {
+      "model": "sfm_wireless_extend:block/wireless_antenna_dimensional",
+      "x": 90,
+      "y": 270
+    }
   }
 }
