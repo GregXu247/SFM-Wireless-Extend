@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "tier=basic": { "model": "sfm_wireless_extend:block/wireless_antenna_basic" },
+    "tier=advanced": { "model": "sfm_wireless_extend:block/wireless_antenna_advanced" },
+    "tier=dimensional": { "model": "sfm_wireless_extend:block/wireless_antenna_dimensional" }
+  }
+}

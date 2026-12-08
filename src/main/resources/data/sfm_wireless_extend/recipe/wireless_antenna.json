@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": { "item": "minecraft:ender_eye" },
+    "I": { "tag": "c:ingots/iron" },
+    "C": { "item": "sfm:cable" },
+    "G": { "tag": "c:storage_blocks/gold" }
+  },
+  "pattern": [" E ", "ICI", "IGI"],
+  "result": { "count": 1, "id": "sfm_wireless_extend:wireless_antenna" }
+}

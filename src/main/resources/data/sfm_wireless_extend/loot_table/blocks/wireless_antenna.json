@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{ "type": "minecraft:item", "name": "sfm_wireless_extend:wireless_antenna" }],
+      "conditions": [{ "condition": "minecraft:survives_explosion" }]
+    },
+    {
+      "rolls": 1,
+      "entries": [{ "type": "minecraft:item", "name": "sfm_wireless_extend:advanced_antenna_upgrade" }],
+      "conditions": [{
+        "condition": "minecraft:block_state_property",
+        "block": "sfm_wireless_extend:wireless_antenna",
+        "properties": { "tier": "advanced" }
+      }]
+    },
+    {
+      "rolls": 1,
+      "entries": [{ "type": "minecraft:item", "name": "sfm_wireless_extend:dimensional_antenna_upgrade" }],
+      "conditions": [{
+        "condition": "minecraft:block_state_property",
+        "block": "sfm_wireless_extend:wireless_antenna",
+        "properties": { "tier": "dimensional" }
+      }]
+    }
+  ]
+}

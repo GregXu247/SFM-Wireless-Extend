@@ -1,0 +1,42 @@
+package dev.sfmwirelessextend;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/**
+ * Server-side balance values. Changes apply on config reload; nothing here is persisted
+ * in the world (antennas store only their tier and owner).
+ */
+public final class ServerConfig {
+    public static final ModConfigSpec SPEC;
+
+    /** Tier 1 antenna reach, in blocks along each axis (cube around the antenna). */
+    public static final ModConfigSpec.IntValue BASIC_RANGE;
+    /** Tier 2 antenna reach, in blocks along each axis. Tier 3 always covers the whole dimension. */
+    public static final ModConfigSpec.IntValue ADVANCED_RANGE;
+    /** Whether blocks in an ally's claim count as reachable (FTB Chunks only). */
+    public static final ModConfigSpec.BooleanValue ALLOW_ALLY_CLAIMS;
+
+    static {
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        builder.push("antenna");
+        BASIC_RANGE = builder
+                .comment("Reach of a basic wireless antenna, in blocks along each axis.")
+                .defineInRange("basicRange", 16, 1, 512);
+        ADVANCED_RANGE = builder
+                .comment("Reach of an antenna with the advanced upgrade, in blocks along each axis.",
+                        "The dimensional upgrade always covers the whole dimension (loaded chunks only).")
+                .defineInRange("advancedRange", 48, 1, 512);
+        builder.pop();
+        builder.push("territory");
+        ALLOW_ALLY_CLAIMS = builder
+                .comment("With FTB Chunks installed, antennas reach unclaimed chunks and chunks claimed by",
+                        "the antenna owner's team. Set true to also reach chunks of teams that list the",
+                        "owner as an ally.")
+                .define("allowAllyClaims", false);
+        builder.pop();
+        SPEC = builder.build();
+    }
+
+    private ServerConfig() {
+    }
+}

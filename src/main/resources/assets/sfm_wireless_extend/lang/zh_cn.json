@@ -1,0 +1,20 @@
+{
+  "itemGroup.sfm_wireless_extend": "SFM 无线扩展",
+  "block.sfm_wireless_extend.wireless_antenna": "无线天线",
+  "item.sfm_wireless_extend.advanced_antenna_upgrade": "高级天线升级",
+  "item.sfm_wireless_extend.dimensional_antenna_upgrade": "维度天线升级",
+  "item.sfm_wireless_extend.antenna_upgrade.tooltip.install": "右键无线天线即可安装",
+  "sfm_wireless_extend.tier.basic": "基础",
+  "sfm_wireless_extend.tier.advanced": "高级",
+  "sfm_wireless_extend.tier.dimensional": "维度",
+  "sfm_wireless_extend.reach": "覆盖范围：%s",
+  "sfm_wireless_extend.reach.blocks": "各方向 %s 格",
+  "sfm_wireless_extend.reach.dimension": "整个维度（已加载的区块）",
+  "sfm_wireless_extend.antenna.upgrade_not_higher": "这个天线已经装了同级或更高级的升级",
+  "sfm_wireless_extend.antenna.upgraded": "天线已升级为%s。%s",
+  "sfm_wireless_extend.antenna.status": "无线天线（%s）。%s。主人：%s",
+  "sfm_wireless_extend.antenna.no_owner": "无（只能访问无主区块）",
+  "log.sfm_wireless_extend.territory_denied": "无线：%s 在别的队伍的领地里，已跳过",
+  "log.sfm_wireless_extend.not_loaded": "无线：%s 所在区块未加载，已跳过",
+  "log.sfm_wireless_extend.out_of_range": "无线：%s 没有接线缆，网内也没有天线够得到它"
+}

@@ -1,0 +1,20 @@
+{
+  "itemGroup.sfm_wireless_extend": "SFM Wireless Extend",
+  "block.sfm_wireless_extend.wireless_antenna": "Wireless Antenna",
+  "item.sfm_wireless_extend.advanced_antenna_upgrade": "Advanced Antenna Upgrade",
+  "item.sfm_wireless_extend.dimensional_antenna_upgrade": "Dimensional Antenna Upgrade",
+  "item.sfm_wireless_extend.antenna_upgrade.tooltip.install": "Right-click a Wireless Antenna to install",
+  "sfm_wireless_extend.tier.basic": "Basic",
+  "sfm_wireless_extend.tier.advanced": "Advanced",
+  "sfm_wireless_extend.tier.dimensional": "Dimensional",
+  "sfm_wireless_extend.reach": "Reach: %s",
+  "sfm_wireless_extend.reach.blocks": "%s blocks in every direction",
+  "sfm_wireless_extend.reach.dimension": "the whole dimension (loaded chunks)",
+  "sfm_wireless_extend.antenna.upgrade_not_higher": "This antenna already has an equal or better upgrade",
+  "sfm_wireless_extend.antenna.upgraded": "Antenna upgraded to %s. %s",
+  "sfm_wireless_extend.antenna.status": "Wireless Antenna (%s). %s. Owner: %s",
+  "sfm_wireless_extend.antenna.no_owner": "none (only unclaimed chunks are reachable)",
+  "log.sfm_wireless_extend.territory_denied": "Wireless: %s is claimed by another team; skipped",
+  "log.sfm_wireless_extend.not_loaded": "Wireless: %s is in an unloaded chunk; skipped",
+  "log.sfm_wireless_extend.out_of_range": "Wireless: %s is not touched by cable and no antenna in this network reaches it"
+}

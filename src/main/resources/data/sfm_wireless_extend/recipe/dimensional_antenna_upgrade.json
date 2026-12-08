@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": { "item": "minecraft:crying_obsidian" },
+    "D": { "tag": "c:gems/diamond" },
+    "N": { "item": "minecraft:nether_star" }
+  },
+  "pattern": ["CDC", "DND", "CDC"],
+  "result": { "count": 1, "id": "sfm_wireless_extend:dimensional_antenna_upgrade" }
+}

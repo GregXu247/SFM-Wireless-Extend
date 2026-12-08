@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "sfm_wireless_extend:item/dimensional_antenna_upgrade" }
+}

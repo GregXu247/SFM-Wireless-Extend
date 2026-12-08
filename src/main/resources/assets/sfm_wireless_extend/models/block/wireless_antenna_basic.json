@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "sfm_wireless_extend:block/wireless_antenna_top_basic",
+    "bottom": "sfm_wireless_extend:block/wireless_antenna_bottom",
+    "side": "sfm_wireless_extend:block/wireless_antenna_side_basic"
+  }
+}
