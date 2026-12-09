@@ -1,25 +1,25 @@
 package dev.sfmwirelessextend;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * Server-side balance values. Changes apply on config reload; nothing here is persisted
  * in the world (antennas store only their tier and owner).
  */
 public final class ServerConfig {
-    public static final ModConfigSpec SPEC;
+    public static final ForgeConfigSpec SPEC;
 
     /** Tier 1 antenna reach, in blocks along each axis (cube around the antenna). */
-    public static final ModConfigSpec.IntValue BASIC_RANGE;
+    public static final ForgeConfigSpec.IntValue BASIC_RANGE;
     /** Tier 2 antenna reach, in blocks along each axis. Tier 3 always covers the whole dimension. */
-    public static final ModConfigSpec.IntValue ADVANCED_RANGE;
+    public static final ForgeConfigSpec.IntValue ADVANCED_RANGE;
     /** Whether blocks in an ally's claim count as reachable (FTB Chunks only). */
-    public static final ModConfigSpec.BooleanValue ALLOW_ALLY_CLAIMS;
+    public static final ForgeConfigSpec.BooleanValue ALLOW_ALLY_CLAIMS;
     /** Upper limit for the batch-label radius players pick on their label gun. */
-    public static final ModConfigSpec.IntValue MAX_BATCH_RADIUS;
+    public static final ForgeConfigSpec.IntValue MAX_BATCH_RADIUS;
 
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         builder.push("antenna");
         BASIC_RANGE = builder
                 .comment("Reach of a basic wireless antenna, in blocks along each axis.")

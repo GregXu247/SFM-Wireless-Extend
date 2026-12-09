@@ -7,7 +7,7 @@ import ca.teamdman.sfm.common.label.LabelPositionHolder;
 import ca.teamdman.sfm.common.net.ServerboundLabelGunUsePacket;
 import ca.teamdman.sfm.common.registry.registration.SFMItems;
 import dev.sfmwirelessextend.SfmWirelessExtend;
-import dev.sfmwirelessextend.registry.ModDataComponents;
+import dev.sfmwirelessextend.label.BatchRadius;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -15,10 +15,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import org.jetbrains.annotations.Nullable;
 
 /** Wireless batch labelling through SFM's real label-gun planner (no cables anywhere). */
@@ -78,11 +77,11 @@ public final class BatchLabelGameTests {
         }
         helper.setBlock(OTHER_TYPE, Blocks.BARREL);
 
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = helper.makeMockPlayer();
         ItemStack gun = new ItemStack(SFMItems.LABEL_GUN.get());
         LabelGunItem.setActiveLabel(gun, LABEL);
         if (radius != null) {
-            gun.set(ModDataComponents.BATCH_RADIUS.get(), radius);
+            BatchRadius.set(gun, radius);
         }
         player.setItemInHand(InteractionHand.MAIN_HAND, gun);
 

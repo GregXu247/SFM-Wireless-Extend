@@ -3,9 +3,9 @@
   "category": "misc",
   "key": {
     "C": { "item": "minecraft:crying_obsidian" },
-    "D": { "tag": "c:gems/diamond" },
+    "D": { "tag": "forge:gems/diamond" },
     "N": { "item": "minecraft:nether_star" }
   },
   "pattern": ["CDC", "DND", "CDC"],
-  "result": { "count": 1, "id": "sfm_wireless_extend:dimensional_antenna_upgrade" }
+  "result": { "count": 1, "item": "sfm_wireless_extend:dimensional_antenna_upgrade" }
 }

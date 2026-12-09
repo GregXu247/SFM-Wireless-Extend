@@ -39,6 +39,6 @@ final class FtbChunksClaims implements Territory.ClaimLookup {
                 : FTBTeamsAPI.api().getManager().getTeamForPlayerID(owner).map(Team::getId).orElse(null);
         boolean ownerIsAlly = owner != null && claimTeam.getRankForPlayer(owner) == TeamRank.ALLY;
         return TerritoryDecision.allows(claimTeam.getId(), ownerTeam, ownerIsAlly,
-                ServerConfig.ALLOW_ALLY_CLAIMS.getAsBoolean());
+                ServerConfig.ALLOW_ALLY_CLAIMS.get());
     }
 }

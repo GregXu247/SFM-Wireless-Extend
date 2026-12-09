@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * End-to-end checks with a real SFM manager, disk program and chests. No cable anywhere: the
@@ -110,7 +110,7 @@ public final class WirelessAntennaGameTests {
      */
     @GameTest(template = FIELD, timeoutTicks = 300, batch = "sfm_wireless_extend_config_range")
     public static void shrinkingTheRangeCutsCachedAccess(GameTestHelper helper) {
-        int original = ServerConfig.BASIC_RANGE.getAsInt();
+        int original = ServerConfig.BASIC_RANGE.get();
         setUp(helper, AntennaTier.BASIC, NEAR_A, NEAR_B);
         fill(helper, NEAR_A, 10);
         helper.startSequence()

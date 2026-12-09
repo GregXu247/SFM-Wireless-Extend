@@ -10,20 +10,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.fml.common.Mod;
 
 /** Client-only additions to SFM's label gun: the radius slider and a tooltip line. */
-@EventBusSubscriber(modid = SfmWirelessExtend.MOD_ID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = SfmWirelessExtend.MOD_ID, value = Dist.CLIENT)
 public final class LabelGunClientHooks {
     private LabelGunClientHooks() {
     }
 
     @SubscribeEvent
-    static void onScreenInit(ScreenEvent.Init.Post event) {
+    public static void onScreenInit(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof LabelGunScreen)) {
             return;
         }
@@ -41,7 +41,7 @@ public final class LabelGunClientHooks {
     }
 
     @SubscribeEvent
-    static void onTooltip(ItemTooltipEvent event) {
+    public static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         if (stack.getItem() instanceof LabelGunItem) {
             int radius = BatchRadius.chosen(stack);

@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.143'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.150'
     id 'idea'
 }
 
@@ -15,7 +15,7 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 sourceSets.main.resources {
     srcDir('src/generated/resources')
@@ -44,8 +44,12 @@ repositories {
     }
 }
 
-neoForge {
-    version = project.neo_version
+mixin {
+    config "${mod_id}.mixins.json"
+}
+
+legacyForge {
+    version = project.forge_version
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -55,18 +59,18 @@ neoForge {
     runs {
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
 
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
 
         configureEach {
@@ -80,11 +84,6 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
-
-    unitTest {
-        enable()
-        testedMod = mods."${mod_id}"
-    }
 }
 
 configurations {
@@ -92,15 +91,15 @@ configurations {
 }
 
 dependencies {
-    // Super Factory Manager (required). Mojmap jar, used as-is in dev runs.
-    implementation "maven.modrinth:super-factory-manager:${sfm_modrinth_version}"
+    // Super Factory Manager (required). The 1.20.1 jar is SRG-named, so MDG Legacy remaps it for dev.
+    modImplementation "maven.modrinth:super-factory-manager:${sfm_modrinth_version}"
 
     // FTB Chunks / Teams (optional at runtime, All Rights Reserved: compile against, never bundle).
     // Not on the dev runtime classpath: they need Architectury; the claim rule is covered by
     // TerritoryDecisionTest and checked in-game in ATM10.
-    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}") { transitive = false }
-    compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
-    compileOnly("dev.ftb.mods:ftb-library-neoforge:${ftb_library_version}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-chunks-forge:${ftb_chunks_version}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-teams-forge:${ftb_teams_version}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-library-forge:${ftb_library_version}") { transitive = false }
 
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -115,7 +114,8 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
             loader_version_range   : loader_version_range,
             sfm_version_range      : sfm_version_range,
             mod_id                 : mod_id,
@@ -131,7 +131,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
+legacyForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
@@ -142,4 +142,17 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
+}
+
+// Forge 1.20.1 picks up mixin configs from the jar manifest.
+tasks.named("jar", Jar).configure {
+    manifest {
+        attributes "MixinConfigs": "${mod_id}.mixins.json"
+    }
+}
+
+// MDG Legacy has no unitTest() helper: give the tests Minecraft's classes via the main classpath.
+sourceSets.test {
+    compileClasspath += sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.runtimeClasspath
 }

@@ -2,7 +2,6 @@ package dev.sfmwirelessextend.antenna;
 
 import ca.teamdman.sfm.common.block_network.CableNetworkManager;
 import ca.teamdman.sfm.common.block_network.ICableBlock;
-import com.mojang.serialization.MapCodec;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,7 +11,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -45,18 +43,12 @@ import org.jetbrains.annotations.Nullable;
  * depend on facing.
  */
 public final class WirelessAntennaBlock extends BaseEntityBlock implements ICableBlock {
-    public static final MapCodec<WirelessAntennaBlock> CODEC = simpleCodec(WirelessAntennaBlock::new);
     public static final EnumProperty<AntennaTier> TIER = EnumProperty.create("tier", AntennaTier.class);
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
     public WirelessAntennaBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(TIER, AntennaTier.BASIC).setValue(FACING, Direction.UP));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -70,22 +62,22 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return AntennaShapes.forFacing(state.getValue(FACING));
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -104,7 +96,7 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (!oldState.is(this)) {
             CableNetworkManager.onCablePlaced(level, pos);
@@ -112,7 +104,7 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         boolean leaving = !newState.is(this);
         super.onRemove(state, level, pos, newState, movedByPiston);
         if (leaving) {
@@ -120,20 +112,29 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
         }
     }
 
-    /** Right-click with a higher-tier upgrade installs it; the replaced upgrade (if any) is returned. */
+    /**
+     * Right-click with a higher-tier upgrade installs it (the replaced upgrade, if any, is returned);
+     * any other click shows tier, reach and owner.
+     */
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(stack.getItem() instanceof AntennaUpgradeItem upgrade)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+                                 BlockHitResult hit) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.getItem() instanceof AntennaUpgradeItem upgrade) {
+            return installUpgrade(upgrade, stack, state, level, pos, player);
         }
+        return showStatus(state, level, pos, player);
+    }
+
+    private static InteractionResult installUpgrade(AntennaUpgradeItem upgrade, ItemStack stack, BlockState state,
+                                                    Level level, BlockPos pos, Player player) {
         AntennaTier current = state.getValue(TIER);
         if (upgrade.tier().ordinal() <= current.ordinal()) {
             if (!level.isClientSide) {
                 player.displayClientMessage(
                         Component.translatable("sfm_wireless_extend.antenna.upgrade_not_higher"), true);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (!level.isClientSide) {
             level.setBlock(pos, state.setValue(TIER, upgrade.tier()), Block.UPDATE_ALL);
@@ -148,13 +149,10 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
             player.displayClientMessage(Component.translatable("sfm_wireless_extend.antenna.upgraded",
                     AntennaText.tierName(upgrade.tier()), AntennaText.reach(upgrade.tier())), true);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** Right-click with an empty hand shows tier, reach and owner. */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit) {
+    private static InteractionResult showStatus(BlockState state, Level level, BlockPos pos, Player player) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof WirelessAntennaBlockEntity antenna) {
             AntennaTier tier = state.getValue(TIER);
             player.displayClientMessage(Component.translatable("sfm_wireless_extend.antenna.status",

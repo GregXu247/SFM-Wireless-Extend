@@ -2,7 +2,7 @@ package dev.sfmwirelessextend.antenna;
 
 import dev.sfmwirelessextend.ServerConfig;
 import net.minecraft.util.StringRepresentable;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /** Antenna reach tiers. Stored as the {@code tier} block state property. */
 public enum AntennaTier implements StringRepresentable {
@@ -31,7 +31,7 @@ public enum AntennaTier implements StringRepresentable {
      * server config is loaded (client tooltips in menus, JEI, creative search) the default is shown.
      */
     public int range() {
-        ModConfigSpec.IntValue value = switch (this) {
+        ForgeConfigSpec.IntValue value = switch (this) {
             case BASIC -> ServerConfig.BASIC_RANGE;
             case ADVANCED -> ServerConfig.ADVANCED_RANGE;
             case DIMENSIONAL -> null;
@@ -39,6 +39,6 @@ public enum AntennaTier implements StringRepresentable {
         if (value == null) {
             return Integer.MAX_VALUE;
         }
-        return ServerConfig.SPEC.isLoaded() ? value.getAsInt() : value.getDefault();
+        return ServerConfig.SPEC.isLoaded() ? value.get() : value.getDefault();
     }
 }

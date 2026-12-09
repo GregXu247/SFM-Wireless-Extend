@@ -9,19 +9,16 @@ displayName = "${mod_name}"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
 
-[[mixins]]
-config = "${mod_id}.mixins.json"
-
 [[dependencies.${mod_id}]]
-modId = "neoforge"
-type = "required"
-versionRange = "[${neo_version},)"
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "minecraft"
-type = "required"
+mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
@@ -29,7 +26,7 @@ side = "BOTH"
 # Mixins target SFM classes, so SFM must load first.
 [[dependencies.${mod_id}]]
 modId = "sfm"
-type = "required"
+mandatory = true
 versionRange = "${sfm_version_range}"
 ordering = "AFTER"
 side = "BOTH"
@@ -37,7 +34,7 @@ side = "BOTH"
 # Optional: territory rule (unclaimed chunks or the antenna owner's team only).
 [[dependencies.${mod_id}]]
 modId = "ftbchunks"
-type = "optional"
-versionRange = "[2101.1,)"
+mandatory = false
+versionRange = "[2001.3,)"
 ordering = "NONE"
 side = "BOTH"
