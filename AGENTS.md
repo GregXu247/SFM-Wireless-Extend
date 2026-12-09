@@ -46,6 +46,15 @@ compile `--release 21`. Do not install another JDK.
 - The antenna joins SFM's cable network by implementing `ICableBlock` and calling
   `CableNetworkManager.onCablePlaced/onCableRemoved` from its own `onPlace/onRemove`.
 
+## Releasing
+
+1. Bump `mod_version` on every branch, run `./gradlew clean build runGameTestServer` on each and check the
+   log line. Jars are named `sfm_wireless_extend-<mc>-<version>.jar`.
+2. Write `docs/release/changelog-<version>.md`, then upload each jar with
+   `tools/release/upload-curseforge.sh <jar> <mc> <changelog> [beta|release]` (CurseForge project 1863544;
+   the token is fetched from the AI vault on us at run time, never put on the command line).
+3. Tag each branch `v<version>+mc<mc>` and push the tags. Ask the user before uploading: it publishes.
+
 ## Rules
 
 - Player-visible text uses lang keys with matching `en_us` and `zh_cn` entries.
