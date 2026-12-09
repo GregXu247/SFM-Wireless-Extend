@@ -11,12 +11,12 @@ Super Factory Manager（SFM）的附属模组：**无线天线**让管理器不�
 
 ## 环境
 
-Minecraft 1.21.1 / NeoForge 21.1.x / SFM 4.32.0 及以上（编译固定在 4.34.0，即 dt 上 ATM10 实例的版本；4.32→4.34 挂钩的类字节码一致）。
+Minecraft 1.21.1 / NeoForge 21.1.x / SFM 4.32.0 及以上（编译固定在 4.34.0，最低实测 4.29.0）。
 
 ## 构建
 
 ```bash
-export GRADLE_USER_HOME=/home/linus/.cache/gradle
+export GRADLE_USER_HOME=$HOME/.cache/gradle
 ./gradlew build              # 编译、单元测试、打包，产物在 build/libs/
 ./gradlew runGameTestServer  # 游戏内自动测试（真实 SFM 管理器 + 箱子）
 ```
