@@ -1,11 +1,11 @@
 **English** | [简体中文](README.zh-CN.md)
 
+<img src="src/main/resources/logo.png" width="128" align="right" alt="logo">
+
 # SFM Wireless Extend
 
 An unofficial addon for [Super Factory Manager (SFM)](https://github.com/TeamDman/SuperFactoryManager):
 **wireless antennas** let a factory manager reach labelled blocks without running cables to them.
-
-![Wireless antenna placements](docs/antenna-placement.png)
 
 ## Features
 

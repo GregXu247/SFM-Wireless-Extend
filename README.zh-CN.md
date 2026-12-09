@@ -1,11 +1,11 @@
 [English](README.md) | **简体中文**
 
+<img src="src/main/resources/logo.png" width="128" align="right" alt="logo">
+
 # SFM 无线扩展（SFM Wireless Extend）
 
 [Super Factory Manager（SFM）](https://github.com/TeamDman/SuperFactoryManager) 的非官方附属模组：
 **无线天线**让管理器不用拉线缆，也能访问远处打了标签的方块。
-
-![天线的各种摆法](docs/antenna-placement.png)
 
 ## 功能
 
