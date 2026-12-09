@@ -16,5 +16,10 @@
   "sfm_wireless_extend.antenna.no_owner": "无（只能访问无主区块）",
   "log.sfm_wireless_extend.territory_denied": "无线：%s 在别的队伍的领地里，已跳过",
   "log.sfm_wireless_extend.not_loaded": "无线：%s 所在区块未加载，已跳过",
-  "log.sfm_wireless_extend.out_of_range": "无线：%s 没有接线缆，网内也没有天线够得到它"
+  "log.sfm_wireless_extend.out_of_range": "无线：%s 没有接线缆，网内也没有天线够得到它",
+  "sfm_wireless_extend.batch_radius.slider": "无线批量范围：%s 格",
+  "sfm_wireless_extend.batch_radius.slider.off": "无线批量范围：关（SFM 原版）",
+  "sfm_wireless_extend.batch_radius.slider.tooltip": "按住 SFM 的批量键用标签枪点方块时，周围这么多格内的同种方块都会贴上标签，不管连没连线缆。设为 0 即 SFM 原版行为。",
+  "sfm_wireless_extend.batch_radius.tooltip": "无线批量范围：%s 格（按住批量键时）",
+  "sfm_wireless_extend.batch_radius.tooltip.off": "无线批量范围：关"
 }

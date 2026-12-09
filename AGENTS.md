@@ -31,6 +31,11 @@ compile `--release 21`. Do not install another JDK.
 - The mixin `CableNetworkMixin` targets `CableNetwork#isAdjacentToCable` and `CableNetwork#getCapability`.
   On every SFM upgrade, re-read those methods and `SFMBlockCapabilityDiscovery#discoverCapabilityFromNetwork`
   (cache lookup happens before the connection test) and rerun the GameTests before raising the pin.
+- The mixin `LabelGunPlannerMixin` wraps the single `LabelGunPlanTargets.getTargets(Level, packet)` call in
+  `LabelGunPlanner#getLabelGunPlan` (MixinExtras `@ModifyExpressionValue`); the planner runs on both sides.
+- Lowest SFM verified on the 1.21.1 line: 4.29.0 (all GameTests pass). Check an older/newer SFM without
+  editing files: `./gradlew runGameTestServer -Psfm_modrinth_version=<id> -Psfm_version=<v> '-Psfm_version_range=[<v>,)'`.
+  Gradle exits 0 even when the server fails to start: read the log for `All N required tests passed`.
 - The antenna joins SFM's cable network by implementing `ICableBlock` and calling
   `CableNetworkManager.onCablePlaced/onCableRemoved` from its own `onPlace/onRemove`.
 

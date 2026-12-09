@@ -16,5 +16,10 @@
   "sfm_wireless_extend.antenna.no_owner": "none (only unclaimed chunks are reachable)",
   "log.sfm_wireless_extend.territory_denied": "Wireless: %s is claimed by another team; skipped",
   "log.sfm_wireless_extend.not_loaded": "Wireless: %s is in an unloaded chunk; skipped",
-  "log.sfm_wireless_extend.out_of_range": "Wireless: %s is not touched by cable and no antenna in this network reaches it"
+  "log.sfm_wireless_extend.out_of_range": "Wireless: %s is not touched by cable and no antenna in this network reaches it",
+  "sfm_wireless_extend.batch_radius.slider": "Wireless batch radius: %s",
+  "sfm_wireless_extend.batch_radius.slider.off": "Wireless batch radius: off (SFM default)",
+  "sfm_wireless_extend.batch_radius.slider.tooltip": "With SFM's contiguous key held, the label gun also labels every block of the clicked type within this many blocks, cabled or not. 0 keeps SFM's own behaviour.",
+  "sfm_wireless_extend.batch_radius.tooltip": "Wireless batch radius: %s blocks (contiguous key)",
+  "sfm_wireless_extend.batch_radius.tooltip.off": "Wireless batch radius: off"
 }

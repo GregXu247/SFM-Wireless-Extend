@@ -15,6 +15,8 @@ public final class ServerConfig {
     public static final ModConfigSpec.IntValue ADVANCED_RANGE;
     /** Whether blocks in an ally's claim count as reachable (FTB Chunks only). */
     public static final ModConfigSpec.BooleanValue ALLOW_ALLY_CLAIMS;
+    /** Upper limit for the batch-label radius players pick on their label gun. */
+    public static final ModConfigSpec.IntValue MAX_BATCH_RADIUS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -33,6 +35,13 @@ public final class ServerConfig {
                         "the antenna owner's team. Set true to also reach chunks of teams that list the",
                         "owner as an ally.")
                 .define("allowAllyClaims", false);
+        builder.pop();
+        builder.push("labelGun");
+        MAX_BATCH_RADIUS = builder
+                .comment("Largest batch-label radius a player may use. With SFM's contiguous modifier held, the",
+                        "label gun also labels every block of the clicked type within the radius the player",
+                        "picked in the label gun screen (0..16, default 8), capped by this value. 0 disables it.")
+                .defineInRange("maxBatchRadius", 16, 0, 16);
         builder.pop();
         SPEC = builder.build();
     }
