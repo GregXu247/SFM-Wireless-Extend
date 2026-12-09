@@ -1,22 +1,75 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # SFM Wireless Extend
 
-Super Factory Manager（SFM）的附属模组：**无线天线**让管理器不接线缆也能访问远处打了标签的方块。
+An unofficial addon for [Super Factory Manager (SFM)](https://github.com/TeamDman/SuperFactoryManager):
+**wireless antennas** let a factory manager reach labelled blocks without running cables to them.
 
-- 天线接在管理器的线缆网上（或直接贴着管理器）。
-- 磁盘里打了标签、并且在天线范围内的方块，算作已连接。
-- 三个等级：基础（16 格）、高级（48 格）、维度（整个维度）。
-- 装了 FTB Chunks 时，只能访问无主区块和天线主人同队的领地。
+![Wireless antenna placements](docs/antenna-placement.png)
 
-完整规则见 [docs/DESIGN.md](docs/DESIGN.md)。
+## Features
 
-## 环境
+- **Wireless antenna.** SFM treats it as a cable, so put it on the manager's cable network or right next
+  to the manager. Labelled blocks inside an antenna's reach count as connected, just as if a cable
+  touched them. Cabled blocks keep SFM's normal behaviour.
+- **Three tiers.**
 
-Minecraft 1.20.1 / Forge 47.x（Java 17）/ SFM 4.34.0 及以上（本分支 `mc/1.20.1`；NeoForge 1.21.1 在 `main`）。编译固定在 SFM 4.34.0 的 1.20.1 版。
+  | Tier | How | Reach (default) |
+  |---|---|---|
+  | Basic | Craft the antenna | 16 blocks along each axis |
+  | Advanced | Right-click the antenna with an *Advanced Antenna Upgrade* | 48 blocks along each axis |
+  | Dimensional | Right-click with a *Dimensional Antenna Upgrade* | The whole dimension (loaded chunks only) |
 
-## 构建
+  Several antennas on one network add up. Wireless access never loads chunks.
+- **Mount it anywhere.** The base sticks to the face you click (floor, wall or ceiling), like an end rod.
+- **Batch labelling without cables.** Hold SFM's *contiguous* key while using the label gun and every block
+  of the clicked type within the chosen radius gets the label, whether or not it touches a cable. Pick the
+  radius (0–16, default 8) with the slider in the label gun screen; 0 keeps SFM's own behaviour.
+- **Claims respected (FTB Chunks, optional).** An antenna only reaches unclaimed chunks and chunks claimed
+  by its owner's team (allies optional via config). Blocks it may not reach are skipped and logged in the
+  manager, never touched.
+- Right-click an antenna with an empty hand to see its tier, reach and owner.
+
+## Recipes
+
+- **Wireless Antenna:** Eye of Ender on top, iron ingot / SFM cable / iron ingot in the middle,
+  iron ingot / gold block / iron ingot at the bottom.
+- **Advanced Antenna Upgrade:** diamonds, ender pearls and a shulker shell.
+- **Dimensional Antenna Upgrade:** a nether star, diamonds and crying obsidian.
+
+Use JEI/EMI in game for the exact shapes.
+
+## Server config
+
+`sfm_wireless_extend-server.toml`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `antenna.basicRange` | 16 | Basic reach, blocks along each axis (1–512) |
+| `antenna.advancedRange` | 48 | Advanced reach (1–512) |
+| `territory.allowAllyClaims` | false | Also reach claims of teams that list the owner as an ally |
+| `labelGun.maxBatchRadius` | 16 | Upper limit for the batch-label radius players can pick (0 disables it) |
+
+## Versions
+
+| Minecraft | Loader | SFM | Branch |
+|---|---|---|---|
+| 1.21.1 | NeoForge 21.1 | 4.29.0 or newer | `main` |
+| 1.20.1 | Forge 47 | 4.34.0 or newer | `mc/1.20.1` |
+| 26.1.2 | NeoForge 26.1.2 | 4.34.0 or newer | `mc/26.1.2` |
+
+The addon hooks into SFM internals with mixins, so a future SFM release could break it; new SFM versions
+are tested before the supported range is raised. FTB Chunks is optional.
+
+## Building
 
 ```bash
-export GRADLE_USER_HOME=$HOME/.cache/gradle
-./gradlew build              # 编译、单元测试、打包，产物在 build/libs/
-./gradlew runGameTestServer  # 游戏内自动测试（真实 SFM 管理器 + 箱子）
+./gradlew build              # compile, unit tests, jar in build/libs/
+./gradlew runGameTestServer  # in-game tests with a real SFM manager
 ```
+
+Design notes (Chinese): [docs/DESIGN.md](docs/DESIGN.md).
+
+## License
+
+MIT © GregXu247. Super Factory Manager is by TeamDman (MPL-2.0); this addon is not affiliated with it.
