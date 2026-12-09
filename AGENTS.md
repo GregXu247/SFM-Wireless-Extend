@@ -14,6 +14,13 @@ same session. Reply to the user in plain Chinese, conclusion first.
 - `tools/art/` — Python scripts that draw the antenna textures/models and render previews (needs numpy +
   pillow; `export_antenna.py` writes into `src/main/resources`). Edit the scripts, not the PNGs.
 
+## Branches
+
+GitHub `GregXu247/SFM-Wireless-Extend`. `main` = Minecraft 1.21.1 NeoForge; `mc/1.20.1` (Forge, MDG Legacy)
+and `mc/26.1.2` (NeoForge, Java 25) are ports with their own AGENTS.md section on the differences. Make
+gameplay changes on `main` first, then carry them to each `mc/*` branch (cherry-pick, adapt) and rerun that
+branch's tests. Local checkouts of the port branches live in `.claude/worktrees/` (git-ignored).
+
 ## Build & test
 
 Always `export GRADLE_USER_HOME=$HOME/.cache/gradle`. Gradle runs on its provisioned Temurin 21
