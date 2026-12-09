@@ -16,7 +16,7 @@ same session. Reply to the user in plain Chinese, conclusion first.
 
 ## Build & test
 
-Always `export GRADLE_USER_HOME=/home/linus/.cache/gradle`. Gradle itself runs on its provisioned Temurin 21
+Always `export GRADLE_USER_HOME=$HOME/.cache/gradle`. Gradle itself runs on its provisioned Temurin 21
 (`gradle/gradle-daemon-jvm.properties`, auto-detect off); the project compiles and runs on a Temurin 17
 toolchain (foojay resolver provisions it into the Gradle home). The system OpenJDK 21 cannot compile
 `--release`. Do not install another JDK.
