@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +27,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -47,7 +45,7 @@ import org.jetbrains.annotations.Nullable;
 public final class WirelessAntennaBlock extends BaseEntityBlock implements ICableBlock {
     public static final MapCodec<WirelessAntennaBlock> CODEC = simpleCodec(WirelessAntennaBlock::new);
     public static final EnumProperty<AntennaTier> TIER = EnumProperty.create("tier", AntennaTier.class);
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public WirelessAntennaBlock(Properties properties) {
         super(properties);
@@ -97,7 +95,7 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if (!level.isClientSide && placer instanceof Player player
+        if (!level.isClientSide() && placer instanceof Player player
                 && level.getBlockEntity(pos) instanceof WirelessAntennaBlockEntity antenna) {
             antenna.setOwner(player.getUUID());
         }
@@ -112,30 +110,28 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        boolean leaving = !newState.is(this);
-        super.onRemove(state, level, pos, newState, movedByPiston);
-        if (leaving) {
-            CableNetworkManager.onCableRemoved(level, pos);
-        }
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        // Vanilla calls this only when the block itself is replaced or removed, not on tier/facing changes.
+        CableNetworkManager.onCableRemoved(level, pos);
     }
 
     /** Right-click with a higher-tier upgrade installs it; the replaced upgrade (if any) is returned. */
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(stack.getItem() instanceof AntennaUpgradeItem upgrade)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         AntennaTier current = state.getValue(TIER);
         if (upgrade.tier().ordinal() <= current.ordinal()) {
-            if (!level.isClientSide) {
-                player.displayClientMessage(
-                        Component.translatable("sfm_wireless_extend.antenna.upgrade_not_higher"), true);
+            if (!level.isClientSide()) {
+                player.sendOverlayMessage(
+                        Component.translatable("sfm_wireless_extend.antenna.upgrade_not_higher"));
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(TIER, upgrade.tier()), Block.UPDATE_ALL);
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
@@ -145,31 +141,31 @@ public final class WirelessAntennaBlock extends BaseEntityBlock implements ICabl
                 player.drop(returned, false);
             }
             level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.6F, 1.4F);
-            player.displayClientMessage(Component.translatable("sfm_wireless_extend.antenna.upgraded",
-                    AntennaText.tierName(upgrade.tier()), AntennaText.reach(upgrade.tier())), true);
+            player.sendOverlayMessage(Component.translatable("sfm_wireless_extend.antenna.upgraded",
+                    AntennaText.tierName(upgrade.tier()), AntennaText.reach(upgrade.tier())));
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /** Right-click with an empty hand shows tier, reach and owner. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof WirelessAntennaBlockEntity antenna) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof WirelessAntennaBlockEntity antenna) {
             AntennaTier tier = state.getValue(TIER);
-            player.displayClientMessage(Component.translatable("sfm_wireless_extend.antenna.status",
+            player.sendSystemMessage(Component.translatable("sfm_wireless_extend.antenna.status",
                     AntennaText.tierName(tier), AntennaText.reach(tier),
-                    ownerName((ServerLevel) level, antenna.owner())), false);
+                    ownerName((ServerLevel) level, antenna.owner())));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     private static Component ownerName(ServerLevel level, @Nullable UUID owner) {
         if (owner == null) {
             return Component.translatable("sfm_wireless_extend.antenna.no_owner");
         }
-        var cache = level.getServer().getProfileCache();
-        String name = cache == null ? null : cache.get(owner).map(com.mojang.authlib.GameProfile::getName).orElse(null);
+        String name = level.getServer().services().nameToIdCache().get(owner)
+                .map(net.minecraft.server.players.NameAndId::name).orElse(null);
         return Component.literal(name != null ? name : owner.toString());
     }
 }

@@ -18,12 +18,12 @@ public final class ModItems {
     public static final DeferredItem<AntennaUpgradeItem> ADVANCED_UPGRADE = ITEMS.registerItem(
             "advanced_antenna_upgrade",
             properties -> new AntennaUpgradeItem(AntennaTier.ADVANCED, properties),
-            new Item.Properties().rarity(Rarity.UNCOMMON));
+            () -> new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<AntennaUpgradeItem> DIMENSIONAL_UPGRADE = ITEMS.registerItem(
             "dimensional_antenna_upgrade",
             properties -> new AntennaUpgradeItem(AntennaTier.DIMENSIONAL, properties),
-            new Item.Properties().rarity(Rarity.EPIC));
+            () -> new Item.Properties().rarity(Rarity.EPIC));
 
     private ModItems() {
     }

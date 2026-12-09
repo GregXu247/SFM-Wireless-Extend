@@ -7,7 +7,7 @@ import dev.sfmwirelessextend.network.SetBatchRadiusPayload;
 import dev.sfmwirelessextend.registry.ModCreativeTabs;
 import dev.sfmwirelessextend.registry.ModDataComponents;
 import dev.sfmwirelessextend.registry.ModItems;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,6 +27,7 @@ public final class SfmWirelessExtend {
         ModCreativeTabs.TABS.register(modBus);
         ModDataComponents.COMPONENTS.register(modBus);
         modBus.addListener(SfmWirelessExtend::registerPayloads);
+        dev.sfmwirelessextend.gametest.ModGameTests.init(modBus);
         container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
     }
 
@@ -35,7 +36,7 @@ public final class SfmWirelessExtend {
                 SetBatchRadiusPayload::handle);
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 }

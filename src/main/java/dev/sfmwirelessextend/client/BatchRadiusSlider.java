@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /** 0..16 slider for the wireless batch-label radius, added to SFM's label gun screen. */
 final class BatchRadiusSlider extends AbstractSliderButton {
@@ -39,7 +39,7 @@ final class BatchRadiusSlider extends AbstractSliderButton {
         value = radius / (double) BatchRadius.MAX; // snap to whole blocks
         if (radius != sent) {
             sent = radius;
-            PacketDistributor.sendToServer(new SetBatchRadiusPayload(hand, radius));
+            ClientPacketDistributor.sendToServer(new SetBatchRadiusPayload(hand, radius));
         }
     }
 }

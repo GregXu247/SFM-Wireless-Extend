@@ -14,7 +14,7 @@ public final class ModBlocks {
     public static final DeferredBlock<WirelessAntennaBlock> WIRELESS_ANTENNA = BLOCKS.registerBlock(
             "wireless_antenna",
             WirelessAntennaBlock::new,
-            BlockBehaviour.Properties.of()
+            () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2.0F, 6.0F)
                     .sound(SoundType.METAL)

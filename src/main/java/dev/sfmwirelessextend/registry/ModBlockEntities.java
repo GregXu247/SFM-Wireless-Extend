@@ -11,11 +11,9 @@ public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, SfmWirelessExtend.MOD_ID);
 
-    @SuppressWarnings("DataFlowIssue") // vanilla passes null for the datafixer type
     public static final Supplier<BlockEntityType<WirelessAntennaBlockEntity>> WIRELESS_ANTENNA =
-            BLOCK_ENTITIES.register("wireless_antenna", () -> BlockEntityType.Builder
-                    .of(WirelessAntennaBlockEntity::new, ModBlocks.WIRELESS_ANTENNA.get())
-                    .build(null));
+            BLOCK_ENTITIES.register("wireless_antenna", () -> new BlockEntityType<>(
+                    WirelessAntennaBlockEntity::new, ModBlocks.WIRELESS_ANTENNA.get()));
 
     private ModBlockEntities() {
     }

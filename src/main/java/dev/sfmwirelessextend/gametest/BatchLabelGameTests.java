@@ -6,24 +6,18 @@ import ca.teamdman.sfm.common.label.LabelGunPlanner;
 import ca.teamdman.sfm.common.label.LabelPositionHolder;
 import ca.teamdman.sfm.common.net.ServerboundLabelGunUsePacket;
 import ca.teamdman.sfm.common.registry.registration.SFMItems;
-import dev.sfmwirelessextend.SfmWirelessExtend;
 import dev.sfmwirelessextend.registry.ModDataComponents;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.jetbrains.annotations.Nullable;
 
 /** Wireless batch labelling through SFM's real label-gun planner (no cables anywhere). */
-@GameTestHolder(SfmWirelessExtend.MOD_ID)
-@PrefixGameTestTemplate(false)
 public final class BatchLabelGameTests {
     private static final String FIELD = "empty_field"; // 24 x 4 x 5, all air
     private static final String LABEL = "batch";
@@ -37,39 +31,42 @@ public final class BatchLabelGameTests {
     private BatchLabelGameTests() {
     }
 
-    @GameTest(template = FIELD)
     public static void radiusLabelsEverySameTypeBlockInRange(GameTestHelper helper) {
         LabelPositionHolder labels = click(helper, 8, true);
         assertLabelled(helper, labels, List.of(CLICKED, GAP_3, DIAGONAL, EDGE_8), List.of(FAR_10, OTHER_TYPE));
         helper.succeed();
     }
 
-    @GameTest(template = FIELD)
     public static void smallerRadiusStopsEarlier(GameTestHelper helper) {
         LabelPositionHolder labels = click(helper, 3, true);
         assertLabelled(helper, labels, List.of(CLICKED, GAP_3, DIAGONAL), List.of(EDGE_8, FAR_10, OTHER_TYPE));
         helper.succeed();
     }
 
-    @GameTest(template = FIELD)
     public static void radiusZeroKeepsSfmBehaviour(GameTestHelper helper) {
         LabelPositionHolder labels = click(helper, 0, true);
         assertLabelled(helper, labels, List.of(CLICKED), List.of(GAP_3, DIAGONAL, EDGE_8, FAR_10, OTHER_TYPE));
         helper.succeed();
     }
 
-    @GameTest(template = FIELD)
     public static void withoutContiguousKeyOnlyTheClickedBlock(GameTestHelper helper) {
         LabelPositionHolder labels = click(helper, 8, false);
         assertLabelled(helper, labels, List.of(CLICKED), List.of(GAP_3, DIAGONAL, EDGE_8, FAR_10));
         helper.succeed();
     }
 
-    @GameTest(template = FIELD)
     public static void unsetRadiusDefaultsToEight(GameTestHelper helper) {
         LabelPositionHolder labels = click(helper, null, true);
         assertLabelled(helper, labels, List.of(CLICKED, GAP_3, DIAGONAL, EDGE_8), List.of(FAR_10));
         helper.succeed();
+    }
+
+    static void register(ModGameTests.Registrar registrar) {
+        registrar.add("radiusLabelsEverySameTypeBlockInRange", BatchLabelGameTests::radiusLabelsEverySameTypeBlockInRange, 100, ModGameTests.Env.DEFAULT);
+        registrar.add("smallerRadiusStopsEarlier", BatchLabelGameTests::smallerRadiusStopsEarlier, 100, ModGameTests.Env.DEFAULT);
+        registrar.add("radiusZeroKeepsSfmBehaviour", BatchLabelGameTests::radiusZeroKeepsSfmBehaviour, 100, ModGameTests.Env.DEFAULT);
+        registrar.add("withoutContiguousKeyOnlyTheClickedBlock", BatchLabelGameTests::withoutContiguousKeyOnlyTheClickedBlock, 100, ModGameTests.Env.DEFAULT);
+        registrar.add("unsetRadiusDefaultsToEight", BatchLabelGameTests::unsetRadiusDefaultsToEight, 100, ModGameTests.Env.DEFAULT);
     }
 
     private static LabelPositionHolder click(GameTestHelper helper, @Nullable Integer radius, boolean contiguous) {

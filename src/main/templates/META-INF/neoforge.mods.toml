@@ -38,6 +38,6 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "ftbchunks"
 type = "optional"
-versionRange = "[2101.1,)"
+versionRange = "[26.1,)"
 ordering = "NONE"
 side = "BOTH"
