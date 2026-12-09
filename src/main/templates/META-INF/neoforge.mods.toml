@@ -1,12 +1,15 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
+issueTrackerURL = "https://github.com/GregXu247/SFM-Wireless-Extend/issues"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
+logoFile = "logo.png"
+displayURL = "https://github.com/GregXu247/SFM-Wireless-Extend"
 description = '''${mod_description}'''
 
 [[mixins]]
