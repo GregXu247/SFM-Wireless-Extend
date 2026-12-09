@@ -16,7 +16,7 @@ same session. Reply to the user in plain Chinese, conclusion first.
 
 ## Build & test
 
-Always `export GRADLE_USER_HOME=/home/linus/.cache/gradle`. Gradle runs on a provisioned Temurin 25
+Always `export GRADLE_USER_HOME=$HOME/.cache/gradle`. Gradle runs on a provisioned Temurin 25
 (`gradle/gradle-daemon-jvm.properties` with an explicit foojay `toolchainUrl`, auto-detect off). Do not
 install another JDK. Stack: NeoForge 26.1.2.130, ModDevGradle 2.0.150, Gradle 9.2.1, Java 25, Mojang names
 (no Parchment; 26.1 is unobfuscated).

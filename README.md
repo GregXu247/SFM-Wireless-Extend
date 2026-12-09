@@ -16,7 +16,7 @@ Minecraft 26.1.2 / NeoForge 26.1.2.x / Java 25 / SFM 4.34.0 及以上（本分�
 ## 构建
 
 ```bash
-export GRADLE_USER_HOME=/home/linus/.cache/gradle
+export GRADLE_USER_HOME=$HOME/.cache/gradle
 ./gradlew build              # 编译、单元测试、打包，产物在 build/libs/
 ./gradlew runGameTestServer  # 游戏内自动测试（真实 SFM 管理器 + 箱子）
 ```
