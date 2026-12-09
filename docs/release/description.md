@@ -13,8 +13,6 @@
 | Dimensional | Right-click it with a *Dimensional Antenna Upgrade* | The whole dimension (loaded chunks only) |
 
 - Several antennas on one network add their reach together.
-- Mount it on a floor, wall or ceiling; the base sticks to the face you click.
-- Right-click with an empty hand to see tier, reach and owner.
 - Wireless access never loads chunks.
 
 **Batch labelling without cables.** Hold SFM's *contiguous* key while using the label gun. Every block of the clicked type within your chosen radius gets the label, cabled or not. Pick the radius (0–16, default 8) with the slider in the label gun screen. 0 keeps SFM's own behaviour.
