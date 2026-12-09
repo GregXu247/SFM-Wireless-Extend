@@ -138,3 +138,9 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// Ship the licence text inside the jar.
+def licenceName = "LICENSE_${mod_id}"
+tasks.named('jar', Jar).configure {
+    from('LICENSE') { rename { licenceName } }
+}
