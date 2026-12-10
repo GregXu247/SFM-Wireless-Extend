@@ -1,0 +1,2 @@
+- New textures for the Advanced and Dimensional Antenna Upgrades (tier-coloured upgrade cards).
+- Internal: the FTB Chunks territory rule is now covered by in-game tests with real FTB Chunks and FTB Teams (own claim, foreign claim, ally on/off, unclaimed, ownerless antenna).
