@@ -36,12 +36,26 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'Architectury'
+                url = 'https://maven.architectury.dev'
+            }
+        }
+        filter { includeGroup 'dev.architectury' }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'FTB'
                 url = 'https://maven.ftb.dev/releases'
             }
         }
         filter { includeGroup 'dev.ftb.mods' }
     }
+}
+
+// Dev-only source set with the FTB-backed GameTests. Never part of the release jar.
+sourceSets {
+    ftbTest
 }
 
 neoForge {
@@ -78,6 +92,7 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.ftbTest)
         }
     }
 
@@ -89,18 +104,30 @@ neoForge {
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    ftbTestCompileOnly.extendsFrom compileOnly
+    ftbTestImplementation.extendsFrom implementation
 }
+
+neoForge.addModdingDependenciesTo(sourceSets.ftbTest)
 
 dependencies {
     // Super Factory Manager (required). Mojmap jar, used as-is in dev runs.
     implementation "maven.modrinth:super-factory-manager:${sfm_modrinth_version}"
 
     // FTB Chunks / Teams (optional at runtime, All Rights Reserved: compile against, never bundle).
-    // Not on the dev runtime classpath: they need Architectury; the claim rule is covered by
-    // TerritoryDecisionTest and checked in-game in ATM10.
     compileOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}") { transitive = false }
     compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
     compileOnly("dev.ftb.mods:ftb-library-neoforge:${ftb_library_version}") { transitive = false }
+
+    // Dev runtime only (run configs, GameTests): the real FTB mods plus Architectury, which they need.
+    // localRuntime is not published and not in the jar.
+    localRuntime("dev.architectury:architectury-neoforge:${architectury_version}")
+    localRuntime("dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}") { transitive = false }
+    localRuntime("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
+    localRuntime("dev.ftb.mods:ftb-library-neoforge:${ftb_library_version}") { transitive = false }
+
+    ftbTestImplementation sourceSets.main.output
+    ftbTestCompileOnly("dev.architectury:architectury-neoforge:${architectury_version}")
 
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
