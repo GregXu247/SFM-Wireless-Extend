@@ -1,5 +1,7 @@
 **Wireless antennas for [Super Factory Manager (SFM)](https://www.curseforge.com/minecraft/mc-mods/super-factory-manager).** Your manager can reach labelled blocks without running cables to every machine.
 
+![Three antenna tiers; the labelled furnace and chest are reached wirelessly](https://raw.githubusercontent.com/GregXu247/SFM-Wireless-Extend/main/docs/antenna-tiers.png)
+
 *Unofficial addon. Super Factory Manager is required.*
 
 ## What it adds
@@ -34,7 +36,5 @@
 This addon hooks into SFM's internals, so a future SFM update can break it. New SFM versions are tested before the supported range is widened. Please report problems on [GitHub](https://github.com/GregXu247/SFM-Wireless-Extend/issues).
 
 ---
-
-**中文简介：** SFM 的无线附属模组。无线天线接在管理器的线缆网上，范围内打了标签的方块不用拉线缆也能被管理器访问；三个等级（16 格 / 48 格 / 整个维度）；按住批量键时标签枪可给周围所选范围内的同种方块一起贴标签；装了 FTB Chunks 时只访问无主区块和自己队伍的领地。
 
 Source and license (MIT): [GitHub](https://github.com/GregXu247/SFM-Wireless-Extend)
