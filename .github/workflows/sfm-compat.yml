@@ -1,0 +1,82 @@
+# Weekly check: run every branch's GameTests against the newest SFM release for its Minecraft version.
+# A red run means a new SFM broke the addon (GitHub e-mails the repo owner).
+name: SFM compatibility
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sfm-compat.yml"]
+
+jobs:
+  gametests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { branch: main,        mc: "1.21.1", loader: neoforge }
+          - { branch: mc/1.20.1,   mc: "1.20.1", loader: forge }
+          - { branch: mc/26.1.2,   mc: "26.1.2", loader: neoforge }
+    name: MC ${{ matrix.mc }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            25
+            21
+
+      - name: Let Gradle use the JDKs installed above
+        run: |
+          printf '\norg.gradle.java.installations.auto-detect=true\norg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64\n' >> gradle.properties
+
+      - name: Find the newest SFM for this Minecraft version
+        id: sfm
+        run: |
+          url="https://api.modrinth.com/v2/project/super-factory-manager/version?game_versions=%5B%22${{ matrix.mc }}%22%5D&loaders=%5B%22${{ matrix.loader }}%22%5D"
+          curl -sSf "$url" -o versions.json
+          id=$(jq -r '.[0].id' versions.json)
+          ver=$(jq -r '.[0].version_number' versions.json)
+          pinned=$(sed -n 's/^sfm_version=//p' gradle.properties)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "### MC ${{ matrix.mc }}: SFM $ver (Modrinth $id), pinned $pinned" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.mc }}-${{ hashFiles('build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+
+      - name: Build and run GameTests
+        run: |
+          set +e
+          ./gradlew --no-daemon build runGameTestServer \
+            -Psfm_modrinth_version=${{ steps.sfm.outputs.id }} \
+            -Psfm_version=${{ steps.sfm.outputs.version }} \
+            "-Psfm_version_range=[${{ steps.sfm.outputs.version }},)" > gametest.log 2>&1
+          rc=$?
+          tail -n 40 gametest.log
+          # Gradle exits 0 even when the GameTest server fails to start, so trust only this line.
+          if [ $rc -eq 0 ] && grep -qE 'All [0-9]+ required tests passed' gametest.log; then
+            grep -E 'All [0-9]+ required tests passed' gametest.log | tail -1 >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "**FAILED** (gradle exit $rc)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gametest-log-${{ matrix.mc }}
+          path: gametest.log
