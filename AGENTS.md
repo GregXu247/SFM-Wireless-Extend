@@ -59,3 +59,10 @@ toolchain (foojay resolver provisions it into the Gradle home). The system OpenJ
 - Config uses `ForgeConfigSpec` (same keys, defaults, bounds). Resource folders are plural (`recipes`,
   `loot_tables`, `structures`, `tags/blocks`); recipe tags are `forge:`; emissive faces use `forge_data`.
 - GameTests: `net.minecraftforge.gametest.GameTestHolder`; the mock player is vanilla's creative `makeMockPlayer()`.
+
+## Known issue
+
+`AntennaShapesTest` fails on a fresh GitHub Actions runner (`ExceptionInInitializerError` caused by
+`java.lang.SecurityException` when it first touches `Shapes`), while it passes locally even from a fresh clone.
+Likely a signed jar ahead of the unsigned Minecraft classes on the borrowed test classpath. The weekly SFM
+check therefore runs only `runGameTestServer`. Unverified; fix when convenient (2026-12-11).
