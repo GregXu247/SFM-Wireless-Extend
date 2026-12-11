@@ -23,11 +23,11 @@ jobs:
           - { branch: mc/26.1.2,   mc: "26.1.2", loader: neoforge }
     name: MC ${{ matrix.mc }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ matrix.branch }}
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: |
@@ -58,10 +58,10 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ matrix.mc }}-${{ hashFiles('build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
 
-      - name: Build and run GameTests
+      - name: Run GameTests (unit tests don't depend on SFM and are run locally)
         run: |
           set +e
-          ./gradlew --no-daemon build runGameTestServer \
+          ./gradlew --no-daemon runGameTestServer \
             -Psfm_modrinth_version=${{ steps.sfm.outputs.id }} \
             -Psfm_version=${{ steps.sfm.outputs.version }} \
             "-Psfm_version_range=[${{ steps.sfm.outputs.version }},)" > gametest.log 2>&1
