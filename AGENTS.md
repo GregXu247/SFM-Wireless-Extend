@@ -52,7 +52,8 @@ compile `--release 21`. Do not install another JDK.
    log line. Jars are named `sfm_wireless_extend-<mc>-<version>.jar`.
 2. Write `docs/release/changelog-<version>.md`, then upload each jar with
    `tools/release/upload-curseforge.sh <jar> <mc> <changelog> [beta|release]` (CurseForge project 1863544;
-   the token is fetched from the AI vault on us at run time, never put on the command line).
+   the token is fetched from the AI vault on us at run time, never put on the command line), and
+   `tools/release/upload-modrinth.sh <jar> <mc> <changelog> [beta|release]` (Modrinth project `dcY2WgeA`).
 3. Tag each branch `v<version>+mc<mc>` and push the tags. Ask the user before uploading: it publishes.
 
 ## Rules
