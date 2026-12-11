@@ -62,7 +62,7 @@ Super Factory Manager（SFM）的附属模组：用无线天线代替线缆，�
 - 版本：1.21.1 NeoForge（当前）之外，再做 **1.20.1 Forge** 和 **26.1.2 NeoForge**；1.19.2 以后再说，其余小版本不做。
 - SFM 兼容下限：1.21.1 线实测 4.29.0 起可用（4.28 及以前 SFM 内部包名不同），mods.toml 已放宽到 `[4.29.0,)`；1.20.1、26.1.2 只测了 4.34.0，下限就是 4.34.0。
 - 许可证 **MIT**（2026-12-09 用户定），版权署名 GregXu247。
-- CurseForge 项目 ID **1863544**（项目页由用户在网页上维护；分发设置为允许第三方；2026-12-11 审核通过、已公开）。2026-12-09 上传 1.0.0（Beta）：1.21.1 文件 10164195、1.20.1 文件 10164198、26.1.2 文件 10164200。2026-12-10 上传 1.0.1（Beta，升级物品新贴图 + FTB 领地实测）：1.21.1 文件 10183749、1.20.1 文件 10183751、26.1.2 文件 10183752。Modrinth 项目 `sfm-wireless-extend`（ID `dcY2WgeA`），2026-12-11 上传 1.0.1（Beta）：1.21.1 版本 VpL9n0Yt、1.20.1 版本 4Zfdcttf、26.1.2 版本 rE0Lu2GX；FTB Chunks 不在 Modrinth，只标 SFM 必需。上传用 `tools/release/upload-curseforge.sh`，Modrinth 用 `tools/release/upload-modrinth.sh`；令牌在 AI 密码库「CurseForge 作者上传 API 令牌」「Modrinth 个人访问令牌（PAT）」。
+- CurseForge 项目 ID **1863544**（项目页由用户在网页上维护；分发设置为允许第三方；2026-12-11 审核通过、已公开）。2026-12-09 上传 1.0.0（Beta）：1.21.1 文件 10164195、1.20.1 文件 10164198、26.1.2 文件 10164200。2026-12-10 上传 1.0.1（Beta，升级物品新贴图 + FTB 领地实测）：1.21.1 文件 10183749、1.20.1 文件 10183751、26.1.2 文件 10183752。Modrinth 项目 `sfm-wireless-extend`（ID `dcY2WgeA`），2026-12-11 上传 1.0.1（Beta）：1.21.1 版本 VpL9n0Yt、1.20.1 版本 4Zfdcttf、26.1.2 版本 rE0Lu2GX；FTB Chunks 不在 Modrinth，只标 SFM 必需。同日经 API 补了环境（客户端和服务端都需要）、标签（technology/transportation/utility）、Issues/Source 链接和画廊封面图，并提交审核（网页检查单校验 GitHub 链接总失败，是 Modrinth 的已知 bug modrinth/code#7941，所以用 API 把状态改成 processing 提交）。上传用 `tools/release/upload-curseforge.sh`，Modrinth 用 `tools/release/upload-modrinth.sh`；令牌在 AI 密码库「CurseForge 作者上传 API 令牌」「Modrinth 个人访问令牌（PAT）」。
 
 ## 6. 待定问题
 
