@@ -73,7 +73,7 @@ jobs:
           else
             echo "**FAILED** (gradle exit $rc)" >> "$GITHUB_STEP_SUMMARY"
             # Surface the key lines as a public annotation on the run page.
-            msg=$(grep -E 'What went wrong|> |Exception|error:|required tests failed|failed!|Could not' gametest.log | head -n 12 | cut -c1-240)
+            msg=$(grep -E 'What went wrong|> |Exception|error:|required tests failed|failed!|Could not' gametest.log | grep -v '> Task' | head -n 12 | cut -c1-240)
             msg=${msg//'%'/'%25'}; msg=${msg//$'\n'/'%0A'}
             echo "::error title=MC ${{ matrix.mc }} GameTests failed::${msg:-see gametest.log artifact}"
             exit 1
